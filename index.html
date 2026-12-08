@@ -18,37 +18,24 @@
 <label class="search">⌕ <input id="search" placeholder="جستجوی تیم یا لیگ..."></label><button class="menu" id="menu" aria-label="منو">☰</button>
 </div></header>
 <main class="wrap" id="home">
-<section class="hero"><div class="hero-content"><div class="eyebrow">THE WORLD OF FOOTBALL</div><h1>فوتبال جهان،<br><span>یک‌جا در GOALVERSE</span></h1><p>نتایج، برنامه مسابقات، جدول لیگ‌ها و تازه‌ترین خبرهای فوتبال را در یک تجربه سریع و یکپارچه دنبال کن.</p><button class="cta" onclick="document.querySelector('#scores').scrollIntoView({behavior:'smooth'})">مشاهده مسابقات</button><div><span class="demo"><i class="dot"></i> نسخه نمایشی — داده‌ها نمونه هستند</span></div></div></section>
-<section class="section" id="scores"><div class="section-head"><h2>نتایج مسابقات</h2><div class="tabs" id="scoreTabs"><button class="tab active" data-filter="all">همه</button><button class="tab" data-filter="live">زنده</button><button class="tab" data-filter="finished">پایان‌یافته</button><button class="tab" data-filter="upcoming">پیش‌رو</button></div></div><div class="score-grid" id="scoreGrid"></div><div class="empty" id="scoreEmpty">مسابقه‌ای با این فیلتر پیدا نشد.</div><div class="notice">توجه: این نسخه برای نمایش طراحی و امکانات، از داده‌های نمونه استفاده می‌کند. نتایج زنده پس از اتصال منبع داده معتبر نمایش داده خواهند شد.</div></section>
+<section class="hero"><div class="hero-content"><div class="eyebrow">THE WORLD OF FOOTBALL</div><h1>فوتبال جهان،<br><span>یک‌جا در GOALVERSE</span></h1><p>نتایج، برنامه مسابقات، جدول لیگ‌ها و تازه‌ترین خبرهای فوتبال را در یک تجربه سریع و یکپارچه دنبال کن.</p><button class="cta" onclick="document.querySelector('#scores').scrollIntoView({behavior:'smooth'})">مشاهده مسابقات</button><div><span class="demo"><i class="dot"></i> اتصال به داده‌های زنده هنوز فعال نشده است</span></div></div></section>
+<section class="section" id="scores"><div class="section-head"><h2>نتایج مسابقات</h2><span class="muted">اطلاعات تأییدنشده نمایش داده نمی‌شود</span></div><div class="panel" style="text-align:center;padding:26px 16px"><div style="font-size:30px;margin-bottom:8px">⚽</div><h3 style="margin-bottom:8px">هنوز به منبع نتایج فوتبال متصل نشده‌ایم</h3><p class="muted" style="font-size:12px;line-height:2;margin:0">به‌محض اتصال منبع معتبر، مسابقات زنده، نتایج نهایی و زمان‌بندی بازی‌ها در این بخش نمایش داده می‌شوند.</p></div></section>
 <section class="section" id="leagues"><div class="section-head"><h2>لیگ‌ها و تورنمنت‌ها</h2><span class="muted">برای فیلتر کردن مسابقات، یک لیگ را انتخاب کن</span></div><div class="league-grid" id="leagueGrid"></div></section>
 <section class="section columns">
-<div class="panel"><h3>جدول رده‌بندی <span class="muted">· نمونه</span></h3><div class="tabs" style="margin-bottom:8px"><button class="tab active">لیگ برتر انگلیس</button><button class="tab">لالیگا</button></div><table class="table"><thead><tr><th>تیم</th><th>بازی</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody><tr><td><span class="rank">۱</span> آرسنال</td><td>۱۵</td><td>+۱۸</td><td>۳۶</td></tr><tr><td><span class="rank">۲</span> منچسترسیتی</td><td>۱۵</td><td>+۱۵</td><td>۳۲</td></tr><tr><td><span class="rank">۳</span> لیورپول</td><td>۱۵</td><td>+۱۴</td><td>۳۱</td></tr><tr><td><span class="rank">۴</span> چلسی</td><td>۱۵</td><td>+۸</td><td>۲۷</td></tr><tr><td><span class="rank">۵</span> تاتنهام</td><td>۱۵</td><td>+۵</td><td>۲۵</td></tr></tbody></table></div>
-<div class="panel" id="news"><h3>تازه‌ترین خبرها</h3><div class="news"><div class="news-pic">⚽</div><div><strong>بازار نقل‌وانتقالات؛ شایعات داغ فوتبال اروپا</strong><small>اخبار فوتبال · نمونه نمایشی</small></div></div><div class="news"><div class="news-pic">🏟️</div><div><strong>رقابت نزدیک مدعیان در هفته‌های حساس لیگ‌ها</strong><small>تحلیل مسابقات · نمونه نمایشی</small></div></div><div class="news"><div class="news-pic">🌍</div><div><strong>نگاهی به تقویم رقابت‌های ملی و باشگاهی</strong><small>فوتبال جهان · نمونه نمایشی</small></div></div><div class="notice">بخش خبرها در نسخه فعلی محتوای آزمایشی دارد و هنوز به خبرگزاری یا خوراک خبری متصل نیست.</div></div>
-<div class="panel" id="fixtures"><h3>برنامه مسابقات</h3><div id="fixtureList"></div><div class="notice">زمان‌ها و بازی‌ها در این پیش‌نمایش ساختگی‌اند و برای تست رابط کاربری درج شده‌اند.</div></div>
+<div class="panel"><h3>جدول رده‌بندی</h3><div style="text-align:center;padding:22px 8px"><div style="font-size:26px">🏆</div><p class="muted" style="line-height:2">جدول رسمی لیگ‌ها پس از اتصال منبع معتبر اطلاعات نمایش داده می‌شود.</p></div></div>
+<div class="panel" id="news"><h3>تازه‌ترین خبرها</h3><div style="text-align:center;padding:22px 8px"><div style="font-size:26px">📰</div><p class="muted" style="line-height:2">هنوز به منبع خبری متصل نشده‌ایم؛ برای جلوگیری از نمایش خبرهای ساختگی، این بخش فعلاً خالی است.</p></div></div>
+<div class="panel" id="fixtures"><h3>برنامه مسابقات</h3><div style="text-align:center;padding:22px 8px"><div style="font-size:26px">📅</div><p class="muted" style="line-height:2">برنامه رسمی مسابقات پس از اتصال منبع معتبر نمایش داده می‌شود.</p></div></div>
 </section>
 <footer class="footer"><div><b>GOALVERSE</b><br>THE WORLD OF FOOTBALL</div><div>فوتبال، فراتر از یک بازی...</div><div>© 2026 GOALVERSE · نسخه اولیه</div></footer>
 </main>
 <script>
-const matches=[
- {league:'لیگ قهرمانان اروپا',home:'پاری‌سن‌ژرمن',away:'بایرن مونیخ',h:'۲',a:'۱',state:'live',time:'۶۸′',badge:'🔵',badge2:'🔴'},
- {league:'لالیگا',home:'رئال مادرید',away:'بارسلونا',h:'۱',a:'۰',state:'live',time:'۷۲′',badge:'⚪',badge2:'🔴'},
- {league:'لیگ برتر انگلیس',home:'منچسترسیتی',away:'لیورپول',h:'۱',a:'۱',state:'finished',time:'پایان',badge:'🔷',badge2:'🔴'},
- {league:'سری آ',home:'اینتر',away:'میلان',h:'۰',a:'۰',state:'upcoming',time:'۲۰:۴۵',badge:'🔵',badge2:'🔴'},
- {league:'بوندس‌لیگا',home:'دورتموند',away:'بایر لورکوزن',h:'۲',a:'۲',state:'finished',time:'پایان',badge:'🟡',badge2:'🔴'},
- {league:'لیگ یک فرانسه',home:'مارسی',away:'موناکو',h:'',a:'',state:'upcoming',time:'۲۲:۰۰',badge:'🔵',badge2:'🔴'},
- {league:'لیگ برتر انگلیس',home:'آرسنال',away:'تاتنهام',h:'',a:'',state:'upcoming',time:'فردا · ۱۹:۳۰',badge:'🔴',badge2:'⚪'},
- {league:'لیگ قهرمانان آسیا',home:'الهلال',away:'العین',h:'۳',a:'۱',state:'finished',time:'پایان',badge:'🔵',badge2:'🟣'}
-];
+// هیچ نتیجه، زمان‌بندی یا خبر ساختگی در این نسخه نمایش داده نمی‌شود.
 const leagues=[['🏆','لیگ قهرمانان اروپا'],['👑','لیگ برتر انگلیس'],['🇪🇸','لالیگا'],['🇮🇹','سری آ'],['🇩🇪','بوندس‌لیگا'],['🇫🇷','لیگ یک فرانسه'],['🌍','جام جهانی'],['🌐','سایر رقابت‌ها']];
-let filter='all',selectedLeague='';
-const grid=document.querySelector('#scoreGrid');
-function render(){let q=document.querySelector('#search').value.trim().toLowerCase();let rows=matches.filter(m=>(filter==='all'||m.state===filter)&&(!selectedLeague||m.league===selectedLeague)&&(!q||[m.home,m.away,m.league].some(x=>x.toLowerCase().includes(q))));grid.innerHTML=rows.map(m=>`<article class="match"><div class="match-top"><span>${m.league}</span><b class="${m.state==='live'?'live':''}">${m.state==='live'?'● زنده':m.state==='finished'?'پایان‌یافته':'برنامه‌ریزی‌شده'}</b></div><div class="teams"><div class="team"><div class="crest">${m.badge}</div>${m.home}</div><div class="score">${m.h!==''?m.h+' : '+m.a:'VS'}</div><div class="team"><div class="crest">${m.badge2}</div>${m.away}</div></div><div class="match-foot"><span>${m.time}</span><span>جزئیات مسابقه ◂</span></div></article>`).join('');document.querySelector('#scoreEmpty').style.display=rows.length?'none':'block';}
-document.querySelector('#scoreTabs').addEventListener('click',e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;document.querySelectorAll('#scoreTabs .tab').forEach(b=>b.classList.toggle('active',b===e.target));render()});
-document.querySelector('#search').addEventListener('input',render);
-document.querySelector('#leagueGrid').innerHTML=leagues.map(([icon,name])=>`<button class="league" data-league="${name}"><b>${icon}</b><span>${name}</span></button>`).join('');
-document.querySelector('#leagueGrid').addEventListener('click',e=>{let b=e.target.closest('[data-league]');if(!b)return;selectedLeague=selectedLeague===b.dataset.league?'':b.dataset.league;document.querySelectorAll('.league').forEach(x=>x.classList.toggle('selected',x.dataset.league===selectedLeague));document.querySelector('#scores').scrollIntoView({behavior:'smooth'});render()});
-document.querySelector('#fixtureList').innerHTML=matches.filter(m=>m.state==='upcoming').map(m=>`<div class="fixture"><span>${m.home} <small class="muted">vs</small> ${m.away}</span><time>${m.time}</time></div>`).join('');
+document.querySelector('#leagueGrid').innerHTML=leagues.map(([icon,name])=>`<div class="league" aria-label="${name}"><b>${icon}</b><span>${name}</span></div>`).join('');
+document.querySelector('#search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('#leagueGrid .league').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'block':(q?'none':'block')});
+});
 document.querySelector('#menu').onclick=()=>{let nav=document.querySelector('.links');nav.style.display=nav.style.display==='flex'?'none':'flex';nav.style.position='absolute';nav.style.top='68px';nav.style.right='12px';nav.style.background='#071522';nav.style.padding='10px';nav.style.border='1px solid #1a3550';nav.style.borderRadius='12px';nav.style.flexDirection='column'};
-render();
 </script>
 </body></html>
