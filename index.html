@@ -11,6 +11,194 @@
 @media(max-width:600px){.wrap{padding:0 12px}.nav{height:68px;gap:8px}.brand{min-width:0}.brand img{width:49px;height:49px}.brand strong{font-size:20px}.brand small{font-size:7px}.search{width:38px;padding:8px;justify-content:center}.search input{display:none}.hero{min-height:250px;margin-top:13px}.hero-content{padding:26px 20px}.hero p{font-size:12px}.score-grid{grid-template-columns:1fr}.league-grid{grid-template-columns:repeat(4,1fr);gap:6px}.league{padding:10px 3px}.league b{font-size:20px}.league span{font-size:9px}.columns{grid-template-columns:1fr}.columns .panel:last-child{grid-column:auto}.footer{flex-direction:column}.section-head{align-items:flex-start;gap:8px;flex-direction:column}}
 </style>
 </head>
+ 
+<style>
+#gv-search {
+  direction: rtl;
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 22px;
+  color: #fff;
+  background: #101a2d;
+  border: 1px solid #263957;
+  border-radius: 18px;
+  font-family: inherit;
+}
+#gv-search h2 {
+  margin: 0 0 8px;
+  color: #62a5ff;
+}
+#gv-search p {
+  color: #aab8cc;
+}
+#gv-search-form {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+#gv-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #354968;
+  border-radius: 10px;
+  background: #091323;
+  color: white;
+  font-size: 15px;
+}
+#gv-search-form button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #287cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.gv-category {
+  margin-top: 20px;
+  color: #62a5ff;
+  font-size: 17px;
+}
+.gv-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 9px;
+  border: 1px solid #263957;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  background: #142139;
+}
+.gv-result img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.gv-result:hover {
+  border-color: #398cff;
+}
+#gv-search-status {
+  color: #aab8cc;
+  margin-top: 15px;
+}
+@media(max-width:480px) {
+  #gv-search {
+    margin: 20px 10px;
+    padding: 15px;
+  }
+  #gv-search-form button {
+    padding: 10px;
+  }
+}
+</style>
+
+<section id="gv-search">
+  <h2>جست‌وجوی فوتبال</h2>
+  <p>تیم، لیگ یا بازیکن موردنظرت رو جست‌وجو کن.</p>
+
+  <form id="gv-search-form">
+    <input
+      id="gv-search-input"
+      type="search"
+      placeholder="مثلاً Real Madrid یا Messi"
+      required
+    >
+    <button type="submit">جست‌وجو</button>
+  </form>
+
+  <div id="gv-search-status">
+    نام تیم، لیگ یا بازیکن رو وارد کن.
+  </div>
+
+  <div id="gv-search-results"></div>
+</section>
+
+<script>
+(function () {
+  const form = document.getElementById("gv-search-form");
+  const input = document.getElementById("gv-search-input");
+  const results = document.getElementById("gv-search-results");
+  const status = document.getElementById("gv-search-status");
+
+  if (!form || !input || !results || !status) return;
+
+  function addCategory(title, items) {
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    const heading = document.createElement("h3");
+    heading.className = "gv-category";
+    heading.textContent = title;
+    results.appendChild(heading);
+
+    items.forEach(item => {
+      if (!item || !item.url || !item.url.startsWith("/")) return;
+
+      const link = document.createElement("a");
+      link.className = "gv-result";
+      link.href = "https://sportscore.com" + item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      if (item.logo) {
+        const img = document.createElement("img");
+        img.src = item.logo;
+        img.alt = "";
+        img.loading = "lazy";
+        link.appendChild(img);
+      }
+
+      const name = document.createElement("span");
+      name.textContent = item.name || "بدون نام";
+      link.appendChild(name);
+
+      results.appendChild(link);
+    });
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const query = input.value.trim();
+    if (!query) return;
+
+    results.replaceChildren();
+    status.textContent = "در حال جست‌وجو...";
+
+    try {
+      const url =
+        "https://sportscore.com/api/v1/search/?q=" +
+        encodeURIComponent(query) +
+        "&sport=football&limit=10";
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("خطا در دریافت اطلاعات");
+      }
+
+      const data = await response.json();
+
+      addCategory("تیم‌ها", data.teams);
+      addCategory("لیگ‌ها و مسابقات", data.competitions);
+      addCategory("بازیکنان", data.players);
+
+      if (!results.children.length) {
+        status.textContent = "نتیجه‌ای پیدا نشد.";
+      } else {
+        status.textContent = "نتایج جست‌وجو:";
+      }
+
+    } catch (error) {
+      status.textContent =
+        "دریافت اطلاعات ناموفق بود. ممکن است سرویس اجازه اتصال مستقیم از سایت را ندهد.";
+    }
+  });
+})();
+ </script>
+ 
 <body>
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#home"><img src="goalverse-logo.png" alt="GOALVERSE"><div><strong>GOAL<span>VERSE</span></strong><small>THE WORLD OF FOOTBALL</small></div></a>
