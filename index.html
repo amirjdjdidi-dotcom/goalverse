@@ -2,272 +2,79 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07090f">
-<meta name="description" content="گوال‌ورس؛ اخبار فوتبال، نتایج زنده و جدول لیگ‌ها">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
 <title>GOALVERSE | دنیای فوتبال</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#07090f;--surface:#10141e;--surface2:#171d2a;--line:#252d3d;--blue:#087cff;--blue2:#21a2ff;--text:#f5f7fb;--muted:#8f9bad;--green:#25d98a;--red:#ff536b;--gold:#ffc85a;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-.wrap{width:min(100%,900px);margin:auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:20;background:#090c14f2;border-bottom:1px solid #1e2634;backdrop-filter:blur(16px)}
-.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px;letter-spacing:.2px}
-.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#168cff,#064eaa);display:grid;place-items:center;box-shadow:0 5px 22px #087cff55}
-.brand-mark svg{width:24px;height:24px}
-.brand span{color:var(--blue2)}
-.nav-actions{display:flex;align-items:center;gap:8px}
-.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:#e8f1ff;border-radius:12px;display:grid;place-items:center}
-.icon-btn svg{width:19px;height:19px}
-.desktop-links{display:none}
-.page{display:none;padding:16px 0 28px}
-.page.active{display:block}
-.greeting{display:flex;justify-content:space-between;align-items:center;margin:5px 0 15px}
-.greeting small{color:var(--muted);font-size:11px}
-.greeting h1{font-size:21px;margin:3px 0 0;font-weight:900}
-.live-pill{display:inline-flex;align-items:center;gap:6px;color:#ff7082;background:#35141d;border:1px solid #5b202d;border-radius:30px;padding:6px 10px;font-size:10px}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#ff526b;box-shadow:0 0 0 4px #ff526b22}
-.hero{border:1px solid #174d86;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 85% 25%,#0a65c955,transparent 38%),linear-gradient(125deg,#111c30,#080d17 70%);padding:20px;position:relative;min-height:160px}
-.hero:after{content:"⚽";position:absolute;left:17px;bottom:-28px;font-size:112px;opacity:.09;transform:rotate(-18deg)}
-.hero-label{color:#6dbaff;font-size:11px;font-weight:800}
-.hero h2{font-size:22px;line-height:1.6;margin:8px 0 5px;max-width:500px}
-.hero p{color:#aebbd0;font-size:11px;line-height:2;margin:0;max-width:450px}
-.hero button{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;padding:9px 14px;margin-top:13px;font-size:11px}
-.section{margin-top:22px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
-.section-head h2{font-size:16px;margin:0;font-weight:800}
-.section-head a,.subtle{font-size:10px;color:#68b4ff}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:3px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.pill{flex:none;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:#aeb9ca;padding:7px 13px;font-size:10px}
-.pill.active{background:#0c3b70;border-color:#167be2;color:white}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px}
-.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.toolbar .pill{padding:6px 11px}
-.refresh{margin-right:auto;border:1px solid #23466b;background:#0d2038;color:#8dcaff;border-radius:9px;padding:7px 10px;font-size:10px}
-.match-list{display:grid;gap:9px}
-.match{background:#141a26;border:1px solid #242e3e;border-radius:13px;padding:12px}
-.match-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;margin-bottom:12px}
-.match-status.live{color:#ff7082;font-weight:800}
-.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-.team{text-align:center;font-size:11px;font-weight:700;min-width:0;overflow-wrap:anywhere}
-.crest{width:32px;height:32px;object-fit:contain;display:block;margin:0 auto 5px}
-.score{font-size:20px;font-weight:900;direction:ltr;white-space:nowrap}
-.match-bottom{display:flex;justify-content:space-between;border-top:1px solid #252e3c;padding-top:8px;margin-top:10px;color:#8492a6;font-size:9px}
-.empty{padding:23px 10px;text-align:center;color:var(--muted);font-size:11px;line-height:2}
-.date-row{display:flex;gap:7px;margin-bottom:11px}
-.date-btn{flex:1;border:1px solid var(--line);background:#0c111b;color:#9daabd;border-radius:10px;padding:8px 5px;font-size:10px}
-.date-btn.active{background:#0c3b70;border-color:#167be2;color:white}
-.league-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.league{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 5px;color:#eaf2ff;text-align:center;min-width:0}
-.league b{font-size:23px;display:block;margin-bottom:5px}
-.league span{font-size:10px;display:block}
-.select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b111c;color:#f1f5fb;padding:10px;margin:0 0 10px;font-size:11px}
-.table-wrap{overflow:auto}
-.table{border-collapse:collapse;width:100%;min-width:390px;font-size:10px}
-.table th,.table td{padding:9px 6px;border-bottom:1px solid #252e3c;text-align:center;white-space:nowrap}
-.table th{color:#91a0b5;font-weight:600}
-.table td:first-child,.table th:first-child{text-align:right}
-.rank{color:#49aaff;font-weight:900}
-.search-box{display:flex;gap:7px;margin:12px 0}
-.search-box input{flex:1;min-width:0;background:#0b111c;border:1px solid var(--line);border-radius:10px;padding:10px;color:#fff;font-size:11px}
-.search-box button{border:0;border-radius:10px;background:var(--blue);color:white;padding:0 15px;font-size:11px;font-weight:800}
-.result-list{display:grid;gap:7px}
-.result{padding:10px;border:1px solid var(--line);background:#141a26;border-radius:10px;font-size:11px}
-.news-card{background:linear-gradient(145deg,#121a29,#0d121c);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:9px}
-.news-card strong{font-size:14px}
-.news-card p{font-size:11px;line-height:2;color:#a7b4c6;margin:7px 0 0}
-.news-empty{text-align:center;padding:28px 18px;background:var(--surface);border:1px dashed #344158;border-radius:15px;color:#a6b3c5;font-size:11px;line-height:2.1}
-.news-empty b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
-.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#0b0f18f5;border-top:1px solid #242d3c;backdrop-filter:blur(18px);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}
-.bottom-nav button{border:0;background:transparent;color:#8290a4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;padding:3px 0}
-.bottom-nav button svg{width:20px;height:20px;stroke:currentColor}
-.bottom-nav button.active{color:#42a5ff}
-.bottom-nav button.active svg{filter:drop-shadow(0 0 5px #087cff77)}
-.page-title{font-size:20px;font-weight:900;margin:5px 0 4px}
-.page-desc{font-size:11px;color:var(--muted);line-height:2;margin:0 0 16px}
-.footer{text-align:center;color:#68778c;font-size:9px;border-top:1px solid #1d2634;padding:20px 0 10px;margin-top:28px}
-.footer a{color:#8ccaff;text-decoration:underline}
-@media(min-width:760px){
- body{padding-bottom:25px}
- .wrap{width:min(100%,1000px)}
- .desktop-links{display:flex;gap:5px;margin-right:auto}
- .desktop-links button{background:transparent;border:0;color:#a8b5c7;font-size:11px;padding:9px 10px;border-radius:9px}
- .desktop-links button.active{background:#102b49;color:#62b7ff}
- .bottom-nav{display:none}
- .page{padding-top:22px}
- .match-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero{padding:27px;min-height:190px}
- .hero h2{font-size:28px}
- .league-grid{grid-template-columns:repeat(6,1fr)}
-}
+:root{--bg:#080b12;--panel:#101725;--panel2:#151f30;--line:#243249;--blue:#168cff;--blue2:#42b2ff;--txt:#f3f7ff;--muted:#9ba9bd;--green:#28d17c;--red:#ff5268}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;padding-bottom:82px}button,input,select{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#080b12ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px}.topin{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand b{color:var(--blue2)}.sub{font-size:11px;color:var(--muted);margin-top:4px}.livepill{border:1px solid #174b78;background:#0c2036;color:#6fc2ff;border-radius:30px;padding:7px 11px;font-size:11px}.wrap{max-width:1050px;margin:18px auto;padding:0 14px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#102b4b,#0d1727 62%,#111827);border:1px solid #21466b;border-radius:20px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"⚽";position:absolute;left:18px;top:2px;font-size:82px;opacity:.09}.hero h1{font-size:23px;margin:0 0 8px}.hero p{color:#b9c9dc;font-size:13px;line-height:1.9;margin:0 0 14px}.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:10px 14px;font-weight:700}.btn.secondary{background:#1a2b42;border:1px solid #30445e}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.chips{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c9d5e5;border-radius:30px;padding:8px 12px;font-size:12px}.chip.active{background:#0c3154;border-color:#167dd0;color:#8bd0ff}.cards{display:grid;gap:10px}.match{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.matchtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:12px}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.team{display:flex;align-items:center;gap:8px;min-width:0}.team.away{flex-direction:row-reverse;text-align:left}.teamname{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.logo{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex-shrink:0}.score{text-align:center;font-size:20px;font-weight:900;min-width:58px}.score small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:4px}.status{color:var(--green)}.status.finished{color:#aab6c7}.status.upcoming{color:#7bbdff}.empty,.loading,.error{background:var(--panel);border:1px dashed #31435c;border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:13px;line-height:2}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.statbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.statbox strong{display:block;font-size:20px;color:var(--blue2);margin-bottom:5px}.statbox span{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.select,.searchbox{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-height:42px}.searchbox{width:100%;outline:none}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}th,td{padding:12px 9px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#9ccfff;background:#142238}td:first-child,th:first-child{position:sticky;right:0;background:var(--panel);z-index:1}th:first-child{background:#142238}.teamcell{display:flex;align-items:center;gap:7px;text-align:right}.teamcell img{width:22px;height:22px;object-fit:contain}.newsnote{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;line-height:2;color:#b9c6d8;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#0b101aF5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.nav{width:min(650px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:none;border:0;color:#8493a8;padding:6px 2px;border-radius:10px;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:#70c4ff;background:#102743}.foot{text-align:center;color:#65758b;font-size:10px;padding:22px 10px}.foot a{color:#78bfff}
+@media(min-width:700px){.cards.matches{grid-template-columns:1fr 1fr}.hero{padding:30px}.hero h1{font-size:28px}.grid2{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="wrap nav">
-  <a class="brand" href="#home" aria-label="گوال‌ورس">
-   <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z"/><path d="m4.5 7.2 7.5 4.2 7.5-4.2M12 11.4V21"/></svg></span>
-   <span>GOAL<span>VERSE</span></span>
-  </a>
-  <nav class="desktop-links" id="desktopLinks">
-   <button data-page="home" class="active">خانه</button><button data-page="scores">نتایج</button><button data-page="news">اخبار</button><button data-page="table">جدول</button>
-  </nav>
-  <div class="nav-actions">
-   <button class="icon-btn" id="searchJump" aria-label="جست‌وجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-  </div>
- </div>
-</header>
-
+<header class="top"><div class="topin"><div><div class="brand">GOAL<b>VERSE</b></div><div class="sub">دنیای فوتبال، یک‌جا</div></div><div class="livepill">● فوتبال فارسی</div></div></header>
 <main class="wrap">
- <section class="page active" id="page-home">
-  <div class="greeting"><div><small id="todayText">دنیای فوتبال، هر روز همراه تو</small><h1>سلام، به GOALVERSE خوش آمدی</h1></div><span class="live-pill"><i class="live-dot"></i> فوتبال زنده</span></div>
-  <div class="hero">
-   <div class="hero-label">همه فوتبال، یک‌جا</div>
-   <h2>از سوت شروع تا آخرین خبر<br>کنار فوتبال باش</h2>
-   <p>نتایج مسابقات، برنامه بازی‌ها و جدول لیگ‌ها با تجربه‌ای ساده و کاملاً فارسی.</p>
-   <button id="heroMatchesButton">دیدن مسابقات</button>
-  </div>
-  <section class="section">
-   <div class="section-head"><h2>مسابقات امروز</h2><a href="#" data-open-page="scores">همه مسابقات ←</a></div>
-   <div class="panel">
-    <div class="date-row"><button class="date-btn" data-offset="-1">دیروز</button><button class="date-btn active" data-offset="0">امروز</button><button class="date-btn" data-offset="1">فردا</button></div>
-    <div class="toolbar" id="statusTabs"><button class="pill active" data-status="all">همه</button><button class="pill" data-status="live">زنده</button><button class="pill" data-status="upcoming">پیش‌رو</button><button class="pill" data-status="finished">تمام‌شده</button><button class="refresh" id="refreshMatches">تازه‌سازی ↻</button></div>
-    <div id="homeMatches" class="match-list"><div class="empty">در حال دریافت مسابقات...</div></div>
-   </div>
-  </section>
-  <section class="section">
-   <div class="section-head"><h2>لیگ‌های محبوب</h2><a href="#" data-open-page="table">مشاهده جدول‌ها ←</a></div>
-   <div class="league-grid">
-    <button class="league" data-league="premier-league"><b>🏴</b><span>انگلیس</span></button>
-    <button class="league" data-league="la-liga"><b>🇪🇸</b><span>اسپانیا</span></button>
-    <button class="league" data-league="serie-a"><b>🇮🇹</b><span>ایتالیا</span></button>
-    <button class="league" data-league="bundesliga"><b>🇩🇪</b><span>آلمان</span></button>
-    <button class="league" data-league="ligue-1"><b>🇫🇷</b><span>فرانسه</span></button>
-    <button class="league" data-league="uefa-champions-league"><b>🏆</b><span>قهرمانان اروپا</span></button>
-   </div>
-  </section>
-  <section class="section">
-   <div class="section-head"><h2>آخرین خبرها</h2><a href="#" data-open-page="news">همه خبرها ←</a></div>
-   <div class="news-empty"><b>بخش اخبار آماده اتصال است</b>هنوز منبع خبری معتبر به سایت متصل نشده؛ برای جلوگیری از نمایش خبرهای ساختگی، فعلاً خبری منتشر نمی‌شود.</div>
-  </section>
- </section>
-
- <section class="page" id="page-scores">
-  <h1 class="page-title">نتایج و مسابقات</h1><p class="page-desc">بازی‌های فوتبال را بر اساس تاریخ و وضعیت دنبال کن.</p>
-  <div class="panel">
-   <div class="date-row"><button class="date-btn" data-offset="-1">دیروز</button><button class="date-btn active" data-offset="0">امروز</button><button class="date-btn" data-offset="1">فردا</button></div>
-   <div class="toolbar" id="statusTabs2"><button class="pill active" data-status="all">همه</button><button class="pill" data-status="live">زنده</button><button class="pill" data-status="upcoming">پیش‌رو</button><button class="pill" data-status="finished">تمام‌شده</button><button class="refresh" id="refreshMatches2">تازه‌سازی ↻</button></div>
-   <div id="allMatches" class="match-list"><div class="empty">در حال دریافت مسابقات...</div></div>
-  </div>
- </section>
-
- <section class="page" id="page-news">
-  <h1 class="page-title">اخبار فوتبال</h1><p class="page-desc">خبرهای فوتبال ایران و جهان؛ دقیق، منبع‌دار و به زبان فارسی.</p>
-  <div class="tabs" id="newsCategories"><button class="pill active">همه خبرها</button><button class="pill">فوتبال ایران</button><button class="pill">فوتبال جهان</button><button class="pill">نقل‌وانتقالات</button><button class="pill">لیگ‌ها</button></div>
-  <div class="news-empty" style="margin-top:14px"><b>به‌زودی در GOALVERSE</b>برای انتشار خبر واقعی باید منبع خبری معتبر به سایت متصل شود. فعلاً هیچ خبر تأییدنشده یا ساختگی نمایش داده نمی‌شود.</div>
- </section>
-
- <section class="page" id="page-table">
-  <h1 class="page-title">جدول لیگ‌ها</h1><p class="page-desc">لیگ موردنظرت را انتخاب کن تا جدول رده‌بندی نمایش داده شود.</p>
-  <div class="panel">
-   <select id="leagueSelect" class="select" aria-label="انتخاب لیگ">
-    <option value="uefa-champions-league">لیگ قهرمانان اروپا</option><option value="premier-league">لیگ برتر انگلیس</option><option value="la-liga">لالیگا</option><option value="serie-a">سری آ ایتالیا</option><option value="bundesliga">بوندس‌لیگا</option><option value="ligue-1">لیگ یک فرانسه</option>
-   </select>
-   <div id="standings"><div class="empty">در حال دریافت جدول...</div></div>
-  </div>
- </section>
-
- <section class="page" id="page-search">
-  <h1 class="page-title">جست‌وجوی فوتبال</h1><p class="page-desc">نام تیم یا رقابت را در مسابقات دریافت‌شده جست‌وجو کن.</p>
-  <form class="search-box" id="searchForm"><input id="searchInput" type="search" placeholder="مثلاً رئال مادرید" required><button>جست‌وجو</button></form>
-  <div class="subtle" id="searchStatus">جست‌وجو در مسابقات روز انتخاب‌شده</div><div class="result-list" id="searchResults"></div>
- </section>
- <footer class="footer">GOALVERSE · فوتبال، فراتر از یک بازی<br><br>داده‌های مسابقات: <a href="https://sportscore.com/" target="_blank" rel="noopener">SportScore</a></footer>
+<section id="home" class="page active">
+ <div class="hero"><h1>همه اتفاقات فوتبال، اینجاست</h1><p>نتایج مسابقات، جدول لیگ‌ها و جست‌وجوی بازی‌ها را در یک صفحه دنبال کن.</p><button class="btn" onclick="showPage('results')">مشاهده مسابقات</button></div>
+ <div class="grid2"><div class="statbox"><strong id="homeCount">—</strong><span>مسابقات دریافت‌شده</span></div><div class="statbox"><strong id="liveCount">—</strong><span>بازی زنده</span></div><div class="statbox"><strong>۵</strong><span>بخش اصلی سایت</span></div><div class="statbox"><strong>۲۴/۷</strong><span>دسترسی به سایت</span></div></div>
+ <div class="sectionhead"><h2>مسابقات امروز</h2><button class="chip" onclick="showPage('results')">همه مسابقات ←</button></div>
+ <div id="homeMatches" class="cards matches"><div class="loading">در حال دریافت مسابقات…</div></div>
+</section>
+<section id="results" class="page">
+ <div class="sectionhead"><h2>نتایج و مسابقات</h2><span class="muted" id="resultDate"></span></div>
+ <div class="chips" id="statusChips"><button class="chip active" data-filter="all">همه</button><button class="chip" data-filter="live">زنده</button><button class="chip" data-filter="upcoming">آینده</button><button class="chip" data-filter="finished">تمام‌شده</button></div>
+ <div class="toolbar"><button class="chip" id="prevDay">روز قبل</button><button class="chip active" id="todayBtn">امروز</button><button class="chip" id="nextDay">روز بعد</button><button class="chip" id="refreshBtn">↻ بروزرسانی</button></div>
+ <div id="allMatches" class="cards matches"><div class="loading">در حال دریافت مسابقات…</div></div>
+</section>
+<section id="news" class="page">
+ <div class="sectionhead"><h2>اخبار فوتبال</h2></div>
+ <div class="newsnote"><b style="color:#f3f7ff">بخش اخبار به‌زودی فعال می‌شود</b><br>برای نمایش خبرهای معتبر، باید یک منبع خبری واقعی به سایت متصل شود. در حال حاضر هیچ خبر ساختگی نمایش داده نمی‌شود.</div>
+</section>
+<section id="table" class="page">
+ <div class="sectionhead"><h2>جدول لیگ‌ها</h2></div>
+ <div class="toolbar"><select class="select" id="league"><option value="premier-league">لیگ برتر انگلیس</option><option value="la-liga">لالیگا</option><option value="serie-a">سری آ ایتالیا</option><option value="bundesliga">بوندسلیگا</option><option value="ligue-1">لوشامپیونه</option><option value="uefa-champions-league">لیگ قهرمانان اروپا</option></select><button class="btn" id="loadTable">نمایش جدول</button></div>
+ <div id="standings" class="loading">برای دریافت جدول، لیگ را انتخاب کن.</div>
+ <p class="muted">ممکن است اطلاعات بعضی لیگ‌ها در منبع رایگان موجود نباشد.</p>
+</section>
+<section id="search" class="page">
+ <div class="sectionhead"><h2>جست‌وجوی مسابقات</h2></div>
+ <input id="searchInput" class="searchbox" placeholder="نام تیم یا مسابقه را بنویس…" autocomplete="off">
+ <div class="muted" style="margin:10px 2px">جست‌وجو در مسابقات دریافت‌شده انجام می‌شود.</div>
+ <div id="searchResults" class="cards matches"><div class="empty">برای شروع، نام یک تیم را وارد کن.</div></div>
+</section>
+<div class="foot">داده‌های مسابقات با همکاری <a href="https://sportscore.com/" target="_blank" rel="noopener">SportScore</a> · GOALVERSE</div>
 </main>
-
-<nav class="bottom-nav" aria-label="ناوبری اصلی">
- <button class="active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>خانه</button>
- <button data-page="scores"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#0b0f18"/><circle cx="16" cy="12" r="2" fill="#0b0f18"/></svg>نتایج</button>
- <button data-page="news"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 3h14a2 2 0 0 1 2 2v15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>اخبار</button>
- <button data-page="table"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg>جدول</button>
- <button data-page="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>جست‌وجو</button>
-</nav>
-
+<nav class="bottom"><div class="nav">
+<button class="active" data-page="home"><span>⌂</span>خانه</button>
+<button data-page="results"><span>⚽</span>نتایج</button>
+<button data-page="news"><span>▤</span>اخبار</button>
+<button data-page="table"><span>▦</span>جدول</button>
+<button data-page="search"><span>⌕</span>جست‌وجو</button>
+</div></nav>
 <script>
-(() => {
-'use strict';
-const API='https://sportscore.com/api/v1';
-const $=s=>document.querySelector(s);
-let matches=[],offset=0,status='all',selectedLeague='uefa-champions-league';
-const names={'premier-league':'لیگ برتر انگلیس','la-liga':'لالیگا','serie-a':'سری آ ایتالیا','bundesliga':'بوندس‌لیگا','ligue-1':'لیگ یک فرانسه','uefa-champions-league':'لیگ قهرمانان اروپا'};
-function showPage(name){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
- window.scrollTo({top:0,behavior:'smooth'});
- if(name==='table')loadStandings(selectedLeague);
-}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-open-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.openPage)}));
-$('#heroMatchesButton').addEventListener('click',()=>showPage('scores'));
-$('#searchJump').addEventListener('click',()=>showPage('search'));
-function dateAt(off){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+off);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function time(v){if(!v)return 'زمان نامشخص';let d=new Date(v);return Number.isNaN(d.getTime())?'زمان نامشخص':new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(d)}
-function norm(m){let s=String(m.status||'').toLowerCase();if(['live','in_play','inplay','1h','2h','ht'].includes(s)||s.includes('live'))return'live';if(['finished','ft','ended','complete','completed'].includes(s)||s.includes('finish'))return'finished';if(['upcoming','scheduled','not_started','ns'].includes(s)||s.includes('upcoming'))return'upcoming';return s}
-function card(m){
- let el=document.createElement('article');el.className='match';
- let top=document.createElement('div');top.className='match-top';
- let comp=document.createElement('span');comp.textContent=m.competition||'مسابقه فوتبال';
- let st=document.createElement('span');let n=norm(m);st.className='match-status'+(n==='live'?' live':'');st.textContent=m.status_text||(n==='live'?'زنده':n==='finished'?'پایان‌یافته':'برنامه‌ریزی‌شده');top.append(comp,st);
- let teams=document.createElement('div');teams.className='match-teams';
- function team(name,logo){let box=document.createElement('div');box.className='team';let im=document.createElement('img');im.className='crest';im.alt='';im.loading='lazy';if(logo)im.src=logo;im.onerror=()=>im.style.visibility='hidden';box.append(im,document.createTextNode(name||'تیم'));return box}
- let has=m.home_score!==null&&m.home_score!==undefined&&m.away_score!==null&&m.away_score!==undefined;
- let score=document.createElement('div');score.className='score';score.textContent=has?`${m.home_score} - ${m.away_score}`:time(m.time);
- teams.append(team(m.home,m.home_logo),score,team(m.away,m.away_logo));
- let bottom=document.createElement('div');bottom.className='match-bottom';let country=document.createElement('span');country.textContent=m.country||'فوتبال';let tm=document.createElement('span');tm.textContent=m.live_minute||time(m.time);bottom.append(country,tm);el.append(top,teams,bottom);return el
-}
-function render(){
- ['#homeMatches','#allMatches'].forEach(sel=>{let c=$(sel);if(!c)return;c.replaceChildren();let list=status==='all'?matches:matches.filter(m=>norm(m)===status);if(!list.length){let e=document.createElement('div');e.className='empty';e.textContent=status==='live'?'در این تاریخ مسابقه زنده‌ای پیدا نشد.':'برای این فیلتر مسابقه‌ای پیدا نشد.';c.append(e)}else list.forEach(m=>c.append(card(m)))});
-}
-async function load(off=offset){
- offset=off;['#homeMatches','#allMatches'].forEach(s=>{let c=$(s);if(c){c.innerHTML='<div class="empty">در حال دریافت مسابقات...</div>'}});
- try{
-  let r=await fetch(`${API}/fixtures/?sport=football&date=${encodeURIComponent(dateAt(off))}&limit=50`);if(!r.ok)throw Error('HTTP '+r.status);
-  let data=await r.json();matches=Array.isArray(data.matches)?data.matches:[];render();
-  $('#todayText').textContent=`${new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date(dateAt(off)+'T12:00:00'))}`;
- }catch(e){matches=[];render();['#homeMatches','#allMatches'].forEach(s=>{let c=$(s);if(c)c.innerHTML='<div class="empty">دریافت مسابقات ممکن نشد. اتصال اینترنت یا سرویس داده را بررسی کن.</div>'})}
- document.querySelectorAll('[data-offset]').forEach(b=>b.classList.toggle('active',Number(b.dataset.offset)===off));
-}
-document.querySelectorAll('[data-offset]').forEach(b=>b.addEventListener('click',()=>load(Number(b.dataset.offset))));
-function setStatus(v){status=v;document.querySelectorAll('[data-status]').forEach(b=>b.classList.toggle('active',b.dataset.status===v));render()}
-document.querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>setStatus(b.dataset.status)));
-$('#refreshMatches').addEventListener('click',()=>load(offset));$('#refreshMatches2').addEventListener('click',()=>load(offset));
-function rows(data){if(Array.isArray(data?.tables))return data.tables.flatMap(t=>Array.isArray(t.rows)?t.rows:[]);return Array.isArray(data?.rows)?data.rows:Array.isArray(data?.standings)?data.standings:[]}
-function renderTable(data){
- let list=rows(data),root=$('#standings');root.replaceChildren();if(!list.length){root.innerHTML='<div class="empty">جدولی برای این لیگ دریافت نشد.</div>';return}
- let t=document.createElement('table');t.className='table';let h=document.createElement('thead');h.innerHTML='<tr><th>رتبه</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>تفاضل</th><th>امتیاز</th></tr>';let b=document.createElement('tbody');
- list.forEach(x=>{let tr=document.createElement('tr'),team=typeof x.team==='string'?x.team:(x.team?.name||x.team_name||x.name||'—'),vals=[x.pos??x.position??'—',team,x.p??x.played??x.matches??'—',x.w??x.won??'—',x.d??x.drawn??'—',x.l??x.lost??'—',x.gd??x.goal_difference??'—',x.pts??x.points??'—'];vals.forEach((v,i)=>{let td=document.createElement('td');td.textContent=v;if(i===0)td.className='rank';tr.append(td)});b.append(tr)});
- t.append(h,b);let wrap=document.createElement('div');wrap.className='table-wrap';wrap.append(t);root.append(wrap)
-}
-async function loadStandings(slug){
- selectedLeague=slug;$('#leagueSelect').value=slug;$('#standings').innerHTML='<div class="empty">در حال دریافت جدول واقعی...</div>';
- try{let r=await fetch(`${API}/standings/?sport=football&slug=${encodeURIComponent(slug)}`);if(!r.ok)throw Error();let d=await r.json();if(d.error)throw Error(d.error);renderTable(d)}
- catch(e){$('#standings').innerHTML=`<div class="empty">جدول ${names[slug]||'این لیگ'} در حال حاضر از منبع داده در دسترس نیست. اطلاعات ساختگی نمایش داده نمی‌شود.</div>`}
-}
-$('#leagueSelect').addEventListener('change',e=>loadStandings(e.target.value));
-document.querySelectorAll('[data-league]').forEach(b=>b.addEventListener('click',()=>{loadStandings(b.dataset.league);showPage('table')}));
-$('#searchForm').addEventListener('submit',e=>{
- e.preventDefault();let q=$('#searchInput').value.trim().toLocaleLowerCase('fa'),root=$('#searchResults');root.replaceChildren();let found=matches.filter(m=>[m.home,m.away,m.competition,m.country].some(v=>String(v||'').toLocaleLowerCase('fa').includes(q)));
- $('#searchStatus').textContent=`${found.length} نتیجه پیدا شد`;
- if(!found.length){root.innerHTML='<div class="empty">نتیجه‌ای در مسابقات دریافت‌شده پیدا نشد.</div>';return}
- found.forEach(m=>{let d=document.createElement('div');d.className='result';d.textContent=`${m.home||'میزبان'} – ${m.away||'میهمان'} | ${m.competition||'فوتبال'}`;root.append(d)})
-});
-$('#newsCategories').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;$('#newsCategories').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
-load(0);loadStandings(selectedLeague);
-})();
+const API='https://sportscore.com';
+let matches=[], selectedDate=new Date(), filter='all';
+const $=id=>document.getElementById(id);
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function faDate(d){return new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'}).format(d)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='table'&&!$('standings').dataset.loaded)loadStandings()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getTeam(m,side){return m[side]||m[side+'_team']||m[side+'_name']||'نامشخص'}
+function getLogo(m,side){return m[side+'_logo']||m[side+'_team_logo']||''}
+function getStatus(m){let s=String(m.status||m.match_status||'').toLowerCase();if(m.is_live||s.includes('live')||s.includes('inplay')||s.includes('in_play'))return 'live';if(s.includes('finish')||s.includes('ended')||s.includes('complete'))return 'finished';return 'upcoming'}
+function getScore(m,side){let v=m[side+'_score'];if(v===undefined&&m.score&&typeof m.score==='object')v=m.score[side];return v}
+function matchCard(m){let h=getTeam(m,'home'),a=getTeam(m,'away'),hs=getScore(m,'home'),as=getScore(m,'away'),st=getStatus(m),statusText=st==='live'?'زنده':st==='finished'?'پایان‌یافته':'شروع‌نشده';let league=m.competition||m.league||m.tournament||'مسابقات فوتبال';let time=m.time||m.start_time||m.date||'';let score=(hs!==undefined&&as!==undefined)?`${esc(hs)} - ${esc(as)}`:'— : —';return `<article class="match"><div class="matchtop"><span>${esc(league)}</span><span class="status ${st==='finished'?'finished':st==='upcoming'?'upcoming':''}">${statusText}${time&&st==='upcoming'?' · '+esc(time):''}</span></div><div class="teams"><div class="team">${getLogo(m,'home')?`<img class="logo" src="${esc(getLogo(m,'home'))}" onerror="this.style.display='none'">`:''}<span class="teamname">${esc(h)}</span></div><div class="score">${score}<small>${st==='live'?'در حال برگزاری':st==='finished'?'نتیجه نهایی':'نتیجه'}</small></div><div class="team away"><span class="teamname">${esc(a)}</span>${getLogo(m,'away')?`<img class="logo" src="${esc(getLogo(m,'away'))}" onerror="this.style.display='none'">`:''}</div></div></article>`}
+function renderMatches(){let list=matches.filter(m=>filter==='all'||getStatus(m)===filter);$('allMatches').innerHTML=list.length?list.map(matchCard).join(''):'<div class="empty">برای این روز مسابقه‌ای با این وضعیت پیدا نشد.</div>';$('homeMatches').innerHTML=matches.length?matches.slice(0,4).map(matchCard).join(''):'<div class="empty">مسابقه‌ای برای نمایش پیدا نشد.</div>';$('homeCount').textContent=matches.length;$('liveCount').textContent=matches.filter(m=>getStatus(m)==='live').length;let q=$('searchInput').value.trim().toLowerCase();if(q)renderSearch(q)}
+async function loadMatches(){ $('resultDate').textContent=faDate(selectedDate);$('allMatches').innerHTML='<div class="loading">در حال دریافت مسابقات…</div>';$('homeMatches').innerHTML='<div class="loading">در حال دریافت مسابقات…</div>';try{let url=`${API}/api/v1/fixtures/?sport=football&date=${dateKey(selectedDate)}&limit=50`;let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);let data=await r.json();matches=Array.isArray(data)?data:(data.matches||data.fixtures||data.data||[]);if(!Array.isArray(matches))matches=[];renderMatches()}catch(e){$('allMatches').innerHTML='<div class="error">دریافت مسابقات ممکن نشد. اتصال اینترنت را بررسی کن یا کمی بعد دوباره تلاش کن.</div>';$('homeMatches').innerHTML='<div class="empty">فعلاً اطلاعات مسابقات در دسترس نیست.</div>';$('homeCount').textContent='—';$('liveCount').textContent='—'}}
+document.querySelectorAll('#statusChips .chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('#statusChips .chip').forEach(x=>x.classList.toggle('active',x===b));renderMatches()}));
+$('prevDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()-1);loadMatches()};$('nextDay').onclick=()=>{selectedDate.setDate(selectedDate.getDate()+1);loadMatches()};$('todayBtn').onclick=()=>{selectedDate=new Date();loadMatches()};$('refreshBtn').onclick=loadMatches;
+function renderSearch(q){let found=matches.filter(m=>(getTeam(m,'home')+' '+getTeam(m,'away')+' '+(m.competition||m.league||'')).toLowerCase().includes(q));$('searchResults').innerHTML=found.length?found.map(matchCard).join(''):'<div class="empty">نتیجه‌ای پیدا نشد. نام تیم را بررسی کن.</div>'}
+$('searchInput').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase();$('searchResults').innerHTML=q?'در حال جست‌وجو…':'<div class="empty">برای شروع، نام یک تیم را وارد کن.</div>';if(q)renderSearch(q)});
+function findRows(data){if(Array.isArray(data))return data;if(data&&Array.isArray(data.standings))return data.standings;if(data&&Array.isArray(data.table))return data.table;if(data&&data.data){if(Array.isArray(data.data))return data.data;if(Array.isArray(data.data.standings))return data.data.standings}return []}
+async function loadStandings(){let slug=$('league').value;$('standings').className='loading';$('standings').textContent='در حال دریافت جدول…';$('standings').dataset.loaded='1';try{let r=await fetch(`${API}/api/v1/standings/?sport=football&slug=${encodeURIComponent(slug)}`);let data=await r.json();if(!r.ok||data.error)throw Error(data.error||'خطا');let rows=findRows(data);if(!rows.length)throw Error('جدولی موجود نیست');$('standings').className='tablewrap';$('standings').innerHTML=`<table><thead><tr><th>#</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th></tr></thead><tbody>${rows.map((x,i)=>{let t=x.team||x.name||x.club||'—';let name=typeof t==='object'?(t.name||'—'):t;let logo=(typeof t==='object'?(t.logo||t.image):x.logo)||'';return `<tr><td>${esc(x.pos||x.position||i+1)}</td><td><div class="teamcell">${logo?`<img src="${esc(logo)}" onerror="this.style.display='none'">`:''}${esc(name)}</div></td><td>${esc(x.p??x.played??'—')}</td><td>${esc(x.w??x.win??'—')}</td><td>${esc(x.d??x.draw??'—')}</td><td>${esc(x.l??x.loss??'—')}</td><td>${esc(x.gf??x.goals_for??'—')}</td><td>${esc(x.ga??x.goals_against??'—')}</td><td>${esc(x.gd??x.goal_difference??'—')}</td><td><b>${esc(x.pts??x.points??'—')}</b></td></tr>`}).join('')}</tbody></table>`}catch(e){$('standings').className='error';$('standings').textContent='جدول این لیگ در حال حاضر از منبع داده دریافت نمی‌شود. می‌توانی لیگ دیگری را امتحان کنی.'}}
+$('loadTable').onclick=loadStandings;$('league').onchange=()=>{$('standings').dataset.loaded=''};
+loadMatches();
 </script>
 </body>
 </html>
